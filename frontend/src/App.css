@@ -182,10 +182,35 @@ th {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* 1. Tüm td etiketlerinin dikeyde ortalanmasını ve uzun metinlerin tabloyu esnetmemesini sağlayalım */
 td {
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border-color);
   font-size: 0.875rem;
+  vertical-align: middle; /* İçerik 2 satıra çıksa bile diğer hücreleri ortalar */
+  word-break: break-word; /* Çok uzun metinlerin taşıp tabloyu bozmasını engeller */
+}
+
+/* 2. Aksiyon butonlarının her koşulda yan yana kalmasını ve ortalanmasını sağlayalım */
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  align-items: center; /* Butonları dikeyde tam ortalar */
+  flex-wrap: nowrap; /* Alan darsa bile butonların alt alta inmesini kesin olarak engeller */
+  white-space: nowrap;
+}
+
+/* 3. Satır içi (inline) inputların çok fazla ezilmesini engellemek için min-width ekleyelim */
+.inline-input {
+  width: 100%;
+  min-width: 150px; /* Inputların belli bir genişliğin altına düşüp patlamasını engeller */
+  padding: 0.4rem 0.5rem;
+  border: 2px solid var(--primary);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  box-sizing: border-box;
+  outline: none;
 }
 
 tbody tr:hover {
@@ -195,12 +220,6 @@ tbody tr:hover {
 .fw-500 { font-weight: 500; }
 .text-gray { color: var(--text-gray); }
 .text-right { text-align: right; }
-
-.actions {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: flex-end;
-}
 
 .icon-btn {
   padding: 0.5rem;
@@ -239,3 +258,9 @@ tbody tr:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.icon-btn.save { color: #10b981; }
+.icon-btn.save:hover { background: rgba(16, 185, 129, 0.1); }
+
+.icon-btn.cancel { color: var(--text-gray); }
+.icon-btn.cancel:hover { background: rgba(107, 114, 128, 0.1); }

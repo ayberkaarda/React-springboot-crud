@@ -20,7 +20,15 @@ public class EmployeeController {
         if (search == null || search.isEmpty()) {
             return employeeRepository.findAll();
         }
-        return employeeRepository.findByNameContainingIgnoreCase(search);
+
+        try {
+            // Eğer aranan değer bir sayıya dönüştürülebiliyorsa, ID'yi de sorguya dahil et
+            Long searchId = Long.parseLong(search);
+            return employeeRepository.findByIdOrNameContainingIgnoreCaseOrEmailContainingIgnoreCase(searchId, search, search);
+        } catch (NumberFormatException e) {
+            // Eğer sayıya dönüştürülemiyorsa (harf içeriyorsa), sadece isim ve e-postada ara
+            return employeeRepository.findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(search, search);
+        }
     }
 
     @PostMapping
