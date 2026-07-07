@@ -11,7 +11,6 @@ public class Employee {
     private String name;
     private String email;
 
-    // Boş constructor (JPA için zorunlu)
     public Employee() {}
 
     public Employee(String name, String email) {
@@ -19,7 +18,6 @@ public class Employee {
         this.email = email;
     }
 
-    // Getter ve Setter metotları
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getName() { return name; }
