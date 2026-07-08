@@ -3,7 +3,7 @@ package com.example.project2.entity;
 import jakarta.persistence.*;
 
 @Entity
-public class Employee {
+public class Student {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -11,9 +11,9 @@ public class Employee {
     private String name;
     private String email;
 
-    public Employee() {}
+    public Student() {}
 
-    public Employee(String name, String email) {
+    public Student(String name, String email) {
         this.name = name;
         this.email = email;
     }

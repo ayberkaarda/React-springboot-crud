@@ -4,10 +4,10 @@ import { Search, UserPlus, Edit2, Trash2, X, Check, Loader2 } from 'lucide-react
 import toast, { Toaster } from 'react-hot-toast'
 import './App.css'
 
-const API_URL = 'http://localhost:8080/api/employees'
+const API_URL = 'http://localhost:8080/api/students'
 
 function App() {
-  const [employees, setEmployees] = useState([])
+  const [students, setstudents] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
 
 
@@ -20,27 +20,25 @@ function App() {
 
   const [isLoading, setIsLoading] = useState(true)
 
-  // Fetch data with debounce for searching
   useEffect(() => {
     setIsLoading(true)
     const delayDebounceFn = setTimeout(() => {
-      fetchEmployees(searchTerm)
+      fetchstudents(searchTerm)
     }, 400)
     return () => clearTimeout(delayDebounceFn)
   }, [searchTerm])
 
-  const fetchEmployees = async (search) => {
+  const fetchstudents = async (search) => {
     try {
       const response = await axios.get(`${API_URL}?search=${search}`)
-      setEmployees(response.data)
+      setstudents(response.data)
     } catch (error) {
-      toast.error('Failed to load employees.')
+      toast.error('Failed to load students.')
     } finally {
       setIsLoading(false)
     }
   }
 
-  // --- ADD NEW EMPLOYEE HANDLERS ---
   const handleAddInputChange = (e) => {
     setAddFormData({ ...addFormData, [e.target.name]: e.target.value })
   }
@@ -50,20 +48,19 @@ function App() {
     setIsAdding(true)
     try {
       await axios.post(API_URL, addFormData)
-      toast.success('New employee added successfully!')
+      toast.success('New student added successfully!')
       setAddFormData({ name: '', email: '' })
-      fetchEmployees(searchTerm)
+      fetchstudents(searchTerm)
     } catch (error) {
-      toast.error('Failed to add employee.')
+      toast.error('Failed to add student.')
     } finally {
       setIsAdding(false)
     }
   }
 
-  // --- INLINE EDIT HANDLERS ---
-  const handleEditClick = (employee) => {
-    setEditingId(employee.id)
-    setEditFormData({ name: employee.name, email: employee.email })
+  const handleEditClick = (student) => {
+    setEditingId(student.id)
+    setEditFormData({ name: student.name, email: student.email })
   }
 
   const handleEditCancel = () => {
@@ -77,23 +74,23 @@ function App() {
   const handleEditSave = async (id) => {
     try {
       await axios.put(`${API_URL}/${id}`, { id, ...editFormData })
-      toast.success('Employee updated successfully!')
+      toast.success('student updated successfully!')
       setEditingId(null)
-      fetchEmployees(searchTerm)
+      fetchstudents(searchTerm)
     } catch (error) {
-      toast.error('Failed to update employee.')
+      toast.error('Failed to update student.')
     }
   }
 
 
   const handleDelete = async (id) => {
-    if (window.confirm('Are you sure you want to delete this employee?')) {
+    if (window.confirm('Are you sure you want to delete this student?')) {
       try {
         await axios.delete(`${API_URL}/${id}`)
-        toast.success('Employee deleted.')
-        fetchEmployees(searchTerm)
+        toast.success('student deleted.')
+        fetchstudents(searchTerm)
       } catch (error) {
-        toast.error('Failed to delete employee.')
+        toast.error('Failed to delete student.')
       }
     }
   }
@@ -103,7 +100,7 @@ function App() {
         <Toaster position="top-right" />
 
         <header className="header">
-          <h1>Employee Management</h1>
+          <h1>student Management</h1>
           <p>Add, edit, search, and manage your workforce.</p>
         </header>
 
@@ -111,7 +108,7 @@ function App() {
 
           <section className="form-section">
             <div className="card">
-              <h2>Add New Employee</h2>
+              <h2>Add New student</h2>
               <form onSubmit={handleAddSubmit}>
                 <div className="input-group">
                   <label>Full Name</label>
@@ -138,7 +135,7 @@ function App() {
                 <div className="form-actions">
                   <button type="submit" disabled={isAdding} className="btn-primary">
                     {isAdding ? <Loader2 className="spin" size={18} /> : <UserPlus size={18} />}
-                    {isAdding ? 'Adding...' : 'Add Employee'}
+                    {isAdding ? 'Adding...' : 'Add student'}
                   </button>
                 </div>
               </form>
@@ -162,9 +159,9 @@ function App() {
                     <Loader2 className="spin text-gray" size={32} />
                     <p>Loading data...</p>
                   </div>
-              ) : employees.length === 0 ? (
+              ) : students.length === 0 ? (
                   <div className="empty-state">
-                    <p>No employees found.</p>
+                    <p>No students found.</p>
                   </div>
               ) : (
                   <div className="table-responsive">
@@ -178,7 +175,7 @@ function App() {
                       </tr>
                       </thead>
                       <tbody>
-                      {employees.map((emp) => (
+                      {students.map((emp) => (
                           <tr key={emp.id}>
                             <td className="text-gray">#{emp.id}</td>
 
