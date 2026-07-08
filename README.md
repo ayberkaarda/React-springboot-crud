@@ -1,6 +1,6 @@
-# React & Spring Boot Employee CRUD Application
+# React & Spring Boot Student CRUD Application
 
-Bu proje, arka planda **Spring Boot** (Java, Spring Data JPA) ve ön planda **React** (Vite) kullanılarak geliştirilmiş tam yığın (Full-Stack) bir çalışan (Employee) yönetim sistemidir. Proje, temel CRUD (Create, Read, Update, Delete) operasyonlarını içerir ve veritabanı olarak gömülü bir mimari kullanır.
+Bu proje, arka planda **Spring Boot** (Java, Spring Data JPA) ve ön planda **React** (Vite) kullanılarak geliştirilmiş tam yığın (Full-Stack) bir öğrenci (Student) yönetim sistemidir. Proje, temel CRUD (Create, Read, Update, Delete) operasyonlarını içerir ve veritabanı olarak gömülü bir mimari kullanır.
 
 # 🛠️ Mimari ve Teknolojiler
 
@@ -11,29 +11,29 @@ Bu proje, arka planda **Spring Boot** (Java, Spring Data JPA) ve ön planda **Re
 
 ## ✨ CRUD Özellikleri
 
-Uygulama, çalışan (Employee) verileri üzerinde aşağıdaki entegre işlemleri destekler:
+Uygulama, öğrenci (Student) verileri üzerinde aşağıdaki entegre işlemleri destekler:
 
-* **GET:** Tüm çalışanları listeleme veya belirli bir çalışanın detaylarını görüntüleme.
-* **POST:** Yeni çalışan kaydı oluşturma.
-* **PUT:** Mevcut çalışan bilgilerini (Ad, Soyad, E-posta vb.) güncelleme.
-* **DELETE:** Sistemden bir çalışan kaydını silme.
+* **GET:** Tüm öğrencileri listeleme veya belirli bir öğrencinin detaylarını görüntüleme.
+* **POST:** Yeni öğrenci kaydı oluşturma.
+* **PUT:** Mevcut öğrenci bilgilerini (Ad, Soyad, E-posta vb.) güncelleme.
+* **DELETE:** Sistemden bir öğrenci kaydını silme.
 
 ---
 ## 🧪 API & Frontend Testing
-Uygulamanın RESTful endpoint'leri `EmployeeController` mimarisi üzerinden test edilmiş, React ön yüz bileşenleri ile asenkron API çağrıları (fetch/axios) entegre edilerek istemci ve sunucu arasındaki veri akışının doğruluğu tescillenmiştir.
+Uygulamanın RESTful endpoint'leri `StudentController` mimarisi üzerinden test edilmiş, React ön yüz bileşenleri ile asenkron API çağrıları (fetch/axios) entegre edilerek istemci ve sunucu arasındaki veri akışının doğruluğu tescillenmiştir.
 
 ---
 ## 📂 Dizin Yapısı ve Önemli Konumlar
 
-* **`src/main/java/.../controller/`**: İstemciden (React) gelen istekleri karşılayan `EmployeeController` sınıfı.
+* **`src/main/java/.../controller/`**: İstemciden (React) gelen istekleri karşılayan `StudentController` sınıfı.
 
-* **`src/main/java/.../entity/`**: Veritabanı şemasını belirleyen `Employee` veri modeli.
+* **`src/main/java/.../entity/`**: Veritabanı şemasını belirleyen `Student` veri modeli.
 
-* **`src/main/java/.../repository/`**: Veritabanı sorguları için `EmployeeRepository` arayüzü.
+* **`src/main/java/.../repository/`**: Veritabanı sorguları için `StudentRepository` arayüzü.
 
 * **`frontend/`**: Vite tabanlı React uygulamasının yer aldığı arayüz dizini.
 
-* **`data/`**: Uygulamanın kullandığı dosya tabanlı `employee_db` veritabanı alanı.
+* **`data/`**: Uygulamanın kullandığı dosya tabanlı `Student_db` veritabanı alanı.
 ---
 
 ## 🛠️ Kurulum & Çalıştırma (Local Development)
